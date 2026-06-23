@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Зелёный влог · Путешествия</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #e9f3e6;
+            color: #1e3a2a;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* зелёная палитра */
+        :root {
+            --green-light: #d4e8d0;
+            --green-mid: #7da37a;
+            --green-dark: #1f4f2b;
+            --green-accent: #3c7847;
+            --green-bg-card: #f2faf0;
+            --green-shadow: rgba(30, 70, 40, 0.15);
+        }
+
+        /* шапка */
+        header {
+            background: var(--green-dark);
+            color: #f0fcec;
+            padding: 1.2rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid #b8d9ae;
+            box-shadow: 0 4px 12px var(--green-shadow);
+        }
+
+        .logo h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+        .logo i {
+            color: #b3d9a8;
+            margin-right: 10px;
+        }
+        .logo span {
+            font-weight: 300;
+            color: #c5e0bc;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 0.2rem;
+        }
+        nav button {
+            background: transparent;
+            border: none;
+            color: #ddf0d8;
+            padding: 0.6rem 1.2rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        nav button i {
+            font-size: 1.1rem;
+        }
+        nav button:hover {
+            background: #3a6b44;
+            color: white;
+            transform: scale(1.02);
+        }
+        nav button.active {
+            background: #b1d4a5;
+            color: #13331c;
+            box-shadow: 0 2px 8px rgba(0, 40, 0, 0.3);
+        }
+
+        /* main */
+        .container {
+            flex: 1;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            width: 100%;
+        }
+
+        .page {
+            display: none;
+            animation: fade 0.25s ease;
+        }
+        .page.active-page {
+            display: block;
+        }
+
+        @keyframes fade {
+            0% { opacity: 0.5; transform: translateY(6px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* карточки */
+        .card {
+            background: var(--green-bg-card);
+            border-radius: 32px;
+            padding: 2rem 2rem;
+            box-shadow: 0 12px 28px var(--green-shadow);
+            border: 1px solid #cde2c5;
+            backdrop-filter: blur(2px);
+            margin-bottom: 2rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.8rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+        }
+
+        .place-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 28px;
+            box-shadow: 0 6px 16px rgba(60, 100, 60, 0.12);
+            border-left: 6px solid #5b8c5a;
+            transition: 0.2s;
+        }
+        .place-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(50, 90, 50, 0.18);
+        }
+        .place-card i {
+            color: #2d6b3a;
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+        .place-card h3 {
+            font-size: 1.4rem;
+            margin: 0.3rem 0 0.6rem;
+            color: #1e4827;
+        }
+        .place-card p {
+            color: #2a4d33;
+            line-height: 1.5;
+        }
+        .tag {
+            display: inline-block;
+            background: #cde2c5;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #174121;
+            margin-top: 0.7rem;
+        }
+
+        .profile-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            align-items: center;
+        }
+        .avatar {
+            background: #aac89e;
+            width: 120px;
+            height: 120px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #1b4a24;
+            border: 4px solid #6a8f63;
+        }
+        .profile-info h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .profile-info p {
+            font-size: 1.1rem;
+            color: #2b5735;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #1f4429;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 2px solid #bed9b5;
+            border-radius: 40px;
+            font-size: 1rem;
+            background: white;
+            transition: 0.2s;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #317a3e;
+            box-shadow: 0 0 0 4px rgba(70, 140, 80, 0.2);
+        }
+        .btn {
+            background: #2b6d38;
+            border: none;
+            color: white;
+            padding: 0.8rem 2.2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 10px rgba(50, 110, 50, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn:hover {
+            background: #1b5326;
+            transform: scale(1.02);
+            box-shadow: 0 8px 18px rgba(40, 100, 40, 0.3);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #3b7943;
+            color: #1f4a28;
+            box-shadow: none;
+        }
+        .btn-outline:hover {
+            background: #dcefd6;
+        }
+
+        .forum-item {
+            background: white;
+            border-radius: 30px;
+            padding: 1.4rem 1.8rem;
+            margin-bottom: 1.2rem;
+            border-left: 8px solid #548f56;
+            box-shadow: 0 4px 12px rgba(0, 30, 0, 0.06);
+        }
+        .forum-item h4 {
+            font-size: 1.3rem;
+            color: #1c4624;
+        }
+        .forum-item p {
+            color: #2a5433;
+            margin: 6px 0 8px;
+        }
+        .forum-meta {
+            display: flex;
+            gap: 1.5rem;
+            color: #4b7652;
+            font-size: 0.9rem;
+        }
+
+        .footer {
+            margin-top: 2.5rem;
+            text-align: center;
+            color: #375f3f;
+            border-top: 2px dashed #b4d0aa;
+            padding-top: 2rem;
+            font-size: 0.95rem;
+        }
+
+        /* адаптив */
+        @media (max-width: 800px) {
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+            header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.8rem;
+            }
+            nav {
+                justify-content: center;
+            }
+            .profile-row {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        @media (max-width: 500px) {
+            nav button {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.85rem;
+            }
+            .container {
+                padding: 1rem;
+            }
+        }
+
+        /* мелкие правки */
+        i.fa-solid, i.fa-regular, i.fa-brands {
+            margin-right: 4px;
+        }
+        .flex {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .mt-2 { margin-top: 1.5rem; }
+        .text-center { text-align: center; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <h1><i class="fas fa-leaf"></i>Green<span>Vlog</span></h1>
+    </div>
+    <nav id="mainNav">
+        <button class="active" data-page="home"><i class="fas fa-home"></i> Главная</button>
+        <button data-page="profile"><i class="fas fa-user"></i> Профиль</button>
+        <button data-page="login"><i class="fas fa-sign-in-alt"></i> Вход</button>
+        <button data-page="register"><i class="fas fa-user-plus"></i> Регистрация</button>
+        <button data-page="about"><i class="fas fa-info-circle"></i> О нас</button>
+        <button data-page="contacts"><i class="fas fa-phone-alt"></i> Контакты</button>
+        <button data-page="forum"><i class="fas fa-comments"></i> Форум</button>
+    </nav>
+</header>
+
+<div class="container">
+    <!-- ГЛАВНАЯ -->
+    <div id="home" class="page active-page">
+        <div class="card">
+            <h2><i class="fas fa-globe-asia" style="color: #2a6b31;"></i> Последние маршруты</h2>
+            <p style="margin: 0.5rem 0 1.5rem; color: #2b5c35;">Зелёные тропы, горы и океаны — влог о настоящих приключениях.</p>
+            <div class="grid-3">
+                <div class="place-card"><i class="fas fa-mountain"></i><h3>Альпы</h3><p>Походы, озёра и альпийские луга. Июль 2026.</p><span class="tag">#пешком</span></div>
+                <div class="place-card"><i class="fas fa-umbrella-beach"></i><h3>Бали</h3><p>Джунгли, рисовые террасы и серфинг.</p><span class="tag">#море</span></div>
+                <div class="place-card"><i class="fas fa-tree"></i><h3>Карелия</h3><p>Скалы, водопады и северное сияние.</p><span class="tag">#лес</span></div>
+                <div class="place-card"><i class="fas fa-water"></i><h3>Байкал</h3><p>Лёд, зимние закаты и нерпы.</p><span class="tag">#зима</span></div>
+                <div class="place-card"><i class="fas fa-volcano"></i><h3>Исландия</h3><p>Лава, гейзеры и чёрные пляжи.</p><span class="tag">#экстрим</span></div>
+                <div class="place-card"><i class="fas fa-campground"></i><h3>Аппалачи</h3><p>Тропа тысячи миль, дикая природа.</p><span class="tag">#трекинг</span></div>
+            </div>
+        </div>
+        <div class="card" style="background: #ddefd5;">
+            <h3><i class="fas fa-map-pin" style="color:#2d733a;"></i> Популярные обсуждения</h3>
+            <div class="forum-item" style="border-left-color: #367a3f;">
+                <h4>🏔️ Как добраться до озера Ловозеро?</h4>
+                <p>Советы по транспорту, палаткам и погоде.</p>
+                <div class="forum-meta"><span><i class="far fa-user"></i> 14 ответов</span><span><i class="far fa-clock"></i> 3 дня назад</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ПРОФИЛЬ -->
+    <div id="profile" class="page">
+        <div class="card">
+            <div class="profile-row">
+                <div class="avatar"><i class="fas fa-user-circle"></i></div>
+                <div class="profile-info">
+                    <h2>Алексей Зелёный</h2>
+                    <p><i class="fas fa-map-marked-alt"></i> 23 страны · 120 треков</p>
+                    <p style="background: #d2e8cb; padding: 0.4rem 1.2rem; border-radius: 40px; display: inline-block;"><i class="fas fa-leaf"></i> эко-влогер</p>
+                </div>
+            </div>
+            <div class="grid-2" style="margin-top: 2rem;">
+                <div><i class="fas fa-hiking"></i> <strong>Избранные маршруты:</strong> Альпы, Байкал, Исландия</div>
+                <div><i class="fas fa-camera"></i> <strong>Фотоальбом:</strong> 340+ публикаций</div>
+                <div><i class="fas fa-trophy"></i> <strong>Достижения:</strong> Восхождение Эльбрус, трек Патагония</div>
+                <div><i class="fas fa-users"></i> <strong>Подписчики:</strong> 2.4k</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ВХОД -->
+    <div id="login" class="page">
+        <div class="card" style="max-width: 480px; margin: 0 auto;">
+            <h2><i class="fas fa-sign-in-alt"></i> Вход</h2>
+            <form>
+                <div class="form-group"><label>Email или логин</label><input type="email" placeholder="green@travel.ru" value="alex@greenvlog"></div>
+                <div class="form-group"><label>Пароль</label><input type="password" placeholder="••••••••" value="12345678"></div>
+                <button class="btn"><i class="fas fa-arrow-right-to-bracket"></i> Войти</button>
+                <p style="margin-top: 1rem; color: #1f542b;">Нет аккаунта? <a href="#" style="color: #1c6b2a; font-weight: 600;" onclick="switchPage('register')">Зарегистрироваться</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- РЕГИСТРАЦИЯ -->
+    <div id="register" class="page">
+        <div class="card" style="max-width: 500px; margin: 0 auto;">
+            <h2><i class="fas fa-user-plus"></i> Регистрация</h2>
+            <form>
+                <div class="form-group"><label>Имя</label><input type="text" placeholder="Ваше имя"></div>
+                <div class="form-group"><label>Email</label><input type="email" placeholder="example@mail.com"></div>
+                <div class="form-group"><label>Пароль</label><input type="password" placeholder="минимум 6 символов"></div>
+                <button class="btn"><i class="fas fa-check"></i> Создать аккаунт</button>
+                <p style="margin-top: 1rem; color: #1f542b;">Уже есть профиль? <a href="#" style="color: #1c6b2a; font-weight: 600;" onclick="switchPage('login')">Войти</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- О НАС -->
+    <div id="about" class="page">
+        <div class="card">
+            <h2><i class="fas fa-seedling" style="color: #2a7835;"></i> О нас</h2>
+            <p style="font-size: 1.15rem; line-height: 1.7; max-width: 720px;">Мы — команда путешественников, вдохновлённых зелёными маршрутами. Влог о природе, экологичном туризме и открытиях. Делимся советами, картами, фотографиями и историями.</p>
+            <div class="grid-2" style="margin-top: 1.8rem;">
+                <div><i class="fas fa-flag" style="color:#2b7337;"></i> <strong>Миссия:</strong> показать красоту планеты и сохранить её.</div>
+                <div><i class="fas fa-globe"></i> <strong>География:</strong> более 40 стран за 5 лет.</div>
+                <div><i class="fas fa-hand-holding-heart"></i> <strong>Сообщество:</strong> 5000+ участников форума.</div>
+                <div><i class="fas fa-tree"></i> <strong>Партнёры:</strong> заповедники, национальные парки.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- КОНТАКТЫ -->
+    <div id="contacts" class="page">
+        <div class="card">
+            <h2><i class="fas fa-address-card"></i> Контакты</h2>
+            <div class="grid-2" style="margin-top: 1rem;">
+                <div><i class="fas fa-envelope"></i> <strong>Email:</strong> hello@greenvlog.travel</div>
+                <div><i class="fab fa-telegram"></i> <strong>Telegram:</strong> @green_vlog</div>
+                <div><i class="fab fa-instagram"></i> <strong>Instagram:</strong> @greenvlog</div>
+                <div><i class="fas fa-phone"></i> <strong>Телефон:</strong> +7 900 123-45-67</div>
+            </div>
+            <p style="margin-top: 1.2rem; background: #d5eace; padding: 0.8rem 1.5rem; border-radius: 60px;">📍 База: Москва, но мы всегда в пути.</p>
+        </div>
+    </div>
+
+    <!-- ФОРУМ / ОБСУЖДЕНИЯ -->
+    <div id="forum" class="page">
+        <div class="card">
+            <h2><i class="fas fa-comment-dots"></i> Форум — обсуждения мест</h2>
+            <p style="margin-bottom: 1.5rem;">Свежие топики от путешественников:</p>
+            <div class="forum-item"><h4>🏝️ Остров Пасхи: стоит ли ехать?</h4><p>Обсуждаем логистику, цены и впечатления.</p><div class="forum-meta"><span><i class="far fa-user"></i> 8 ответов</span><span><i class="far fa-clock"></i> 2 дня назад</span></div></div>
+            <div class="forum-item"><h4>🌲 Тропа Камино де Сантьяго — зелёный маршрут</h4><p>Эко-варианты, ночёвки в кемпингах.</p><div class="forum-meta"><span><i class="far fa-user"></i> 21 ответ</span><span><i class="far fa-clock"></i> 5 дней назад</span></div></div>
+            <div class="forum-item"><h4>❄️ Северное сияние в Мурманске: сезон 2026</h4><p>Советы по фото, тёплая одежда и лучшие места.</p><div class="forum-meta"><span><i class="far fa-user"></i> 13 ответов</span><span><i class="far fa-clock"></i> неделю назад</span></div></div>
+            <div style="margin-top: 1.5rem;"><button class="btn btn-outline"><i class="fas fa-plus-circle"></i> Создать новую тему</button></div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <i class="fas fa-leaf" style="color: #3b7843;"></i> GreenVlog · Путешествуй осознанно
+    </div>
+</div>
+
+<script>
+    // переключение страниц (вкладок)
+    const buttons = document.querySelectorAll('#mainNav button');
+    const pages = document.querySelectorAll('.page');
+
+    function switchPage(pageId) {
+        // удаляем active у всех страниц
+        pages.forEach(p => p.classList.remove('active-page'));
+        // добавляем active целевой странице
+        const target = document.getElementById(pageId);
+        if (target) target.classList.add('active-page');
+
+        // обновляем активную кнопку
+        buttons.forEach(btn => btn.classList.remove('active'));
+        buttons.forEach(btn => {
+            if (btn.dataset.page === pageId) {
+                btn.classList.add('active');
+            }
+        });
+        // скролл к верху
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            const page = this.dataset.page;
+            switchPage(page);
+        });
+    });
+
+    // обработка ссылок внутри страниц (например, "Зарегистрироваться" или "Войти")
+    document.addEventListener('click', function(e) {
+        // если кликнули по ссылке с onclick="switchPage('...')" — отработает глобально
+        // но поддерживаем и дополнительные data-атрибуты
+    });
+
+    // если есть ссылки с вызовом switchPage в onclick — они уже работают.
+    // дополнительно, чтобы избежать ошибок, сделаем функцию доступной глобально
+    window.switchPage = switchPage;
+</script>
+</body>
+</html>
